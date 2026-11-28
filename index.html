@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A → Z — GO-V, E01, Encyclopægia, 0-1.gg</title>
+<meta name="description" content="One letter per thing the estate serves: A for Anticloud, Z for Zenodo. An interactive alphabet into 62 public data services, 383 papers, PAX models and the press.">
+<link rel="canonical" href="https://go-v.org/intro/">
+<meta property="og:title" content="A → Z — GO-V">
+<meta property="og:description" content="One letter per thing we serve. An interactive alphabet into the public data estate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://go-v.org/intro/">
+<meta property="og:image" content="https://go-v.org/share.png">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #07090e;
+    --bg2: #0b0f17;
+    --ink: #f4f7fd;
+    --mut: #93a0b5;
+    --line: #1d2533;
+    --card: #10151f;
+    --accent: #6ea8ff;
+    --accent2: #b18cff;
+    --good: #34d399;
+    --radius: 18px;
+    --ease: cubic-bezier(.2,.8,.2,1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #16233c 0%, transparent 60%),
+      radial-gradient(900px 500px at 90% 0%, #241a3a 0%, transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100svh;
+    overflow-x: hidden;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 20px clamp(16px, 4vw, 44px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { font-weight: 800; letter-spacing: -.04em; font-size: 20px; color: var(--ink); white-space: nowrap; }
+  .top nav { display: flex; gap: 18px; font-size: 14px; flex-wrap: wrap; }
+  .top nav a { color: var(--mut); }
+  .top nav a:hover { color: var(--ink); }
+
+  main { max-width: 1180px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 44px) 120px; }
+
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: .16em; font-size: 12px;
+    color: var(--mut); margin: 0 0 12px;
+  }
+  h1 {
+    font-size: clamp(40px, 9.2vw, 104px); line-height: .94;
+    letter-spacing: -.055em; margin: 0 0 18px; font-weight: 800;
+  }
+  h1 .grad {
+    background: linear-gradient(92deg, var(--accent) 0%, var(--accent2) 55%, #ff9f7a 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lede { color: var(--mut); font-size: clamp(16px, 2.3vw, 20px); max-width: 720px; margin: 0 0 26px; }
+
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: baseline;
+    margin: 0 0 30px; font-size: 14px; color: var(--mut);
+  }
+  .stats b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 44px; }
+  .btn {
+    appearance: none; border: 1px solid var(--line); background: var(--card);
+    color: var(--ink); font: inherit; font-weight: 650; font-size: 14px;
+    padding: 11px 16px; border-radius: 12px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform .16s var(--ease), border-color .16s var(--ease), background .16s var(--ease);
+  }
+  .btn:hover { transform: translateY(-1px); border-color: #33415a; }
+  .btn.primary {
+    background: linear-gradient(180deg, #3f7fe6, #2d63c9); border-color: #4b86e8;
+    box-shadow: 0 12px 30px rgba(63, 127, 230, .28);
+  }
+  .btn.primary:hover { box-shadow: 0 18px 40px rgba(63, 127, 230, .35); }
+  .btn[aria-pressed="true"] { border-color: var(--accent); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: clamp(8px, 1.2vw, 14px);
+    perspective: 1400px;
+  }
+  @media (max-width: 980px) { .grid { grid-template-columns: repeat(6, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 640px) {
+    .top { flex-wrap: wrap; gap: 10px; }
+    .top nav { width: 100%; gap: 14px; font-size: 13px; }
+  }
+
+  .card {
+    all: unset; position: relative; aspect-ratio: 1 / 1.18;
+    cursor: pointer; transform-style: preserve-3d;
+    transition: transform .55s var(--ease);
+    animation: rise .7s var(--ease) backwards;
+    border-radius: var(--radius);
+  }
+  .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: var(--radius); }
+  .card .face {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)), var(--card);
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    overflow: hidden;
+  }
+  .card .front { transform: rotateY(0deg); }
+  .card .back {
+    transform: rotateY(180deg); padding: 10px;
+    background: linear-gradient(180deg, rgba(110,168,255,.14), rgba(177,140,255,.06)), var(--card);
+  }
+  .card.flipped { transform: rotateY(180deg); }
+  .card .letter {
+    font-size: clamp(28px, 4.4vw, 52px); font-weight: 800; letter-spacing: -.04em;
+    line-height: 1;
+    background: linear-gradient(180deg, #fff, #b9c7e2);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .card .hint { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); }
+  .card .word {
+    font-size: clamp(11px, 1.15vw, 14px); font-weight: 700; text-align: center;
+    line-height: 1.15; letter-spacing: -.01em;
+  }
+  .card .what {
+    font-size: 9.5px; color: var(--mut); text-align: center; line-height: 1.2;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card:hover .front { border-color: #33415a; }
+  .card.playing .front { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 18px 50px rgba(110,168,255,.25); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+
+  .detail {
+    margin-top: 26px; border: 1px solid var(--line); border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255,255,255,.03), transparent), var(--card);
+    padding: 22px clamp(16px, 3vw, 26px);
+    min-height: 108px;
+    display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap;
+    transition: border-color .2s var(--ease);
+  }
+  .detail .big {
+    font-size: clamp(30px, 4vw, 46px); font-weight: 800; line-height: 1;
+    letter-spacing: -.04em; min-width: 48px;
+  }
+  .detail .body { flex: 1 1 280px; }
+  .detail h2 { margin: 0 0 4px; font-size: 20px; letter-spacing: -.02em; }
+  .detail p { margin: 0 0 8px; color: var(--mut); font-size: 15px; max-width: 70ch; }
+  .detail .go { font-size: 14px; font-weight: 650; }
+
+  .meta-grid {
+    display: grid; gap: 14px; margin-top: 56px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .meta-grid article {
+    border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+    background: rgba(255,255,255,.015);
+  }
+  .meta-grid h3 { margin: 0 0 6px; font-size: 15px; }
+  .meta-grid p { margin: 0 0 8px; color: var(--mut); font-size: 13.5px; }
+  .meta-grid a { font-size: 13.5px; font-weight: 600; }
+
+  footer {
+    border-top: 1px solid var(--line); margin-top: 70px;
+    padding: 26px clamp(16px, 4vw, 44px); color: var(--mut); font-size: 13px;
+    display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  }
+  footer a { color: var(--mut); }
+  footer a:hover { color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .card.flipped { transform: rotateY(180deg); }
+  }
+</style>
+<link rel="stylesheet" href="/assets/ui.css"><script src="/assets/ui.js" defer></script><script src="/assets/az-footer.js" defer></script></head>
+<body>
+<header class="top">
+  <a class="brand" href="https://go-v.org/">GO-V</a>
+  <nav aria-label="Properties">
+    <a href="https://go-v.org/">go-v.org</a>
+    <a href="https://e01.org/">e01.org</a>
+    <a href="https://encyclopegia.org/">encyclopegia.org</a>
+    <a href="https://0-1.gg/">0-1.gg</a>
+  </nav>
+</header>
+
+<main>
+  <p class="eyebrow">A → Z · the estate in twenty-six letters</p>
+  <h1><span class="grad">A to Z</span><br>of everything we serve.</h1>
+  <p class="lede">One letter per thing: 62 read-only data services, 383 working papers, the PAX models, the press, and the four properties. Tap a letter, or play the alphabet.</p>
+
+  <p class="stats">
+    <span><b>62</b> services</span>
+    <span><b>384M+</b> records</span>
+    <span><b>245</b> countries</span>
+    <span><b>30</b> lanes</span>
+    <span><b>383</b> papers</span>
+    <span>measured 2026-11-28</span>
+  </p>
+
+  <div class="actions">
+    <button class="btn primary" id="play" type="button" aria-pressed="false">▶ Play A → Z</button>
+    <a class="btn" href="https://go-v.org/papers/series/">Papers</a>
+    <a class="btn" href="https://go-v.org/manifesto/">Manifesto</a>
+    <a class="btn" href="https://go-v.org/press/">Press</a>
+  </div>
+
+  <div class="grid" id="grid" aria-label="Alphabet of the estate"></div>
+  <div class="detail" id="detail" aria-live="polite">
+    <div class="big" id="d-big">A</div>
+    <div class="body">
+      <h2 id="d-title">Anticloud</h2>
+      <p id="d-text">The studio and operator behind the estate. Select a letter to open its door.</p>
+      <a class="go" id="d-link" href="https://go-v.org/anticloud/">Open Anticloud →</a>
+    </div>
+  </div>
+
+  <section class="meta-grid" aria-label="The four properties">
+    <article>
+      <h3>go-v.org</h3>
+      <p>The public data estate: 62 corpus origins, 30 indicator lanes, 245 countries, every record with a source and citation.</p>
+      <a href="https://go-v.org/estate/">Estate guide →</a>
+    </article>
+    <article>
+      <h3>e01.org</h3>
+      <p>A cited knowledge network: books, dictionary, papers, Wikidata, encyclopedia and a developer library.</p>
+      <a href="https://e01.org/">Open E01 →</a>
+    </article>
+    <article>
+      <h3>encyclopegia.org</h3>
+      <p>An encyclopedia with sentence-level references and revision provenance. 8.4M articles, not a black box.</p>
+      <a href="https://encyclopegia.org/">Open the encyclopedia →</a>
+    </article>
+    <article>
+      <h3>0-1.gg</h3>
+      <p>The Anticloud studio domain: the company, the PAX models and the way in.</p>
+      <a href="https://0-1.gg/">Open 0-1.gg →</a>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <span>Anticloud FZ LLE · Lois-Kleinner Alpasan · Dubai</span>
+  <span><a href="https://go-v.org/">go-v.org</a> · <a href="https://go-v.org/press/">press</a> · <a href="https://go-v.org/llms.txt">llms.txt</a> · <button class="btn" id="play2" type="button" style="padding:6px 10px;font-size:13px">A → Z</button></span>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var ENTRIES = [
+    ['A', 'Anticloud', 'The operator: studio, models and infrastructure.', 'https://go-v.org/anticloud/'],
+    ['B', 'Books', '15.8M public-domain book records with stable locators.', 'https://gutenberg.go-v.org/'],
+    ['C', 'Corpora', 'The index of all 62 read-only corpus origins.', 'https://corpora.go-v.org/'],
+    ['D', 'Data estate', 'What a public data estate is and how to cite it.', 'https://go-v.org/estate/'],
+    ['E', 'E01', 'The cited knowledge network: books, papers, Wikidata.', 'https://e01.org/'],
+    ['F', 'Facts', 'Country indicators with a source and year on each value.', 'https://estate.go-v.org/'],
+    ['G', 'Git', '100.1M repository records, one page each.', 'https://git.go-v.org/'],
+    ['H', 'Health', 'Health indicators by country, with sources.', 'https://health.go-v.org/'],
+    ['I', 'Intelligence', 'Sourced event intelligence over the conflict corpora.', 'https://intel.go-v.org/'],
+    ['J', 'Journals', '40M PubMed citations and abstracts.', 'https://pubmed.go-v.org/'],
+    ['K', 'Kaptcha', 'A text-first CAPTCHA with proof of work. Apache 2.0.', 'https://kaptcha.go-v.org/'],
+    ['L', 'Law', 'Court opinions and legal records with citations.', 'https://legal.go-v.org/'],
+    ['M', 'Metadata', 'One paper per service, lane and country: 383 in total.', 'https://go-v.org/papers/series/'],
+    ['N', 'Nations', '245 country portals, one page each.', 'https://estate.go-v.org/'],
+    ['O', 'Open data', 'The machine gateway: API, MCP, sitemaps, llms.txt.', 'https://go-v.org/developers'],
+    ['P', 'Patents', 'Patent full text from national offices and bulk corpora.', 'https://patents.go-v.org/'],
+    ['Q', 'Quality', 'The no-data policy: missing values are never estimated.', 'https://go-v.org/estate/'],
+    ['R', 'Research', '17.1M research works with DOI landing pages.', 'https://research.go-v.org/'],
+    ['S', 'Space', 'Launches, orbits and a daily Sudoku.', 'https://space.go-v.org/'],
+    ['T', 'Trials', 'Clinical trial records and a rehabilitation evidence index.', 'https://clinic.go-v.org/'],
+    ['U', 'UN votes', 'Roll-call votes and resolutions, cited.', 'https://unvotes.go-v.org/'],
+    ['V', 'Verify', 'A contradiction ledger: conflicting values and sources.', 'https://verify.go-v.org/'],
+    ['W', 'Wikidata', 'Entity labels, descriptions and Q-ids.', 'https://wikidata.go-v.org/'],
+    ['X', 'Crosscheck', 'Cross-source contradictions from the citation graph.', 'https://crosscheck.go-v.org/'],
+    ['Y', 'Years', 'Every lane carries its observation years.', 'https://twin.go-v.org/'],
+    ['Z', 'Zenodo', 'The deposits: corpus index and 383-paper series.', 'https://doi.org/10.5281/zenodo.24636783/']
+  ];
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var grid = document.getElementById('grid');
+  var dBig = document.getElementById('d-big');
+  var dTitle = document.getElementById('d-title');
+  var dText = document.getElementById('d-text');
+  var dLink = document.getElementById('d-link');
+  var playBtn = document.getElementById('play');
+  var playBtn2 = document.getElementById('play2');
+  var cards = [];
+  var current = 0;
+  var timer = null;
+
+  ENTRIES.forEach(function (e, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'card';
+    b.style.animationDelay = (i * 28) + 'ms';
+    b.setAttribute('aria-label', e[0] + ' — ' + e[1]);
+    b.innerHTML =
+      '<span class="face front"><span class="letter">' + e[0] + '</span>' +
+      '<span class="hint">' + String(i + 1).padStart(2, '0') + '</span></span>' +
+      '<span class="face back"><span class="word">' + e[1] + '</span>' +
+      '<span class="what">' + e[2] + '</span></span>';
+    b.addEventListener('click', function () { select(i, true); });
+    b.addEventListener('mouseenter', function () { if (!reduce.matches) show(i); });
+    b.addEventListener('focus', function () { show(i); });
+    grid.appendChild(b);
+    cards.push(b);
+  });
+
+  function show(i) {
+    var e = ENTRIES[i];
+    dBig.textContent = e[0];
+    dTitle.textContent = e[1];
+    dText.textContent = e[2];
+    dLink.href = e[3];
+    dLink.textContent = 'Open ' + e[1] + ' →';
+  }
+
+  function select(i, open) {
+    current = i;
+    show(i);
+    cards.forEach(function (c, j) { c.classList.toggle('flipped', open && j === i); });
+    if (open && !reduce.matches) {
+      cards[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }
+
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+    playBtn.setAttribute('aria-pressed', 'false');
+    playBtn.textContent = '▶ Play A → Z';
+    cards.forEach(function (c) { c.classList.remove('playing'); });
+  }
+
+  function play() {
+    if (timer) { stop(); return; }
+    if (reduce.matches) {
+      select(current, true);
+      return;
+    }
+    playBtn.setAttribute('aria-pressed', 'true');
+    playBtn.textContent = '■ Stop';
+    grid.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    var i = 0;
+    timer = setInterval(function () {
+      select(i, false);
+      cards.forEach(function (c, j) {
+        c.classList.toggle('playing', j === i);
+        c.classList.toggle('flipped', j === i);
+      });
+      cards[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      i++;
+      if (i >= ENTRIES.length) {
+        clearInterval(timer); timer = null;
+        setTimeout(function () {
+          cards.forEach(function (c) { c.classList.remove('playing'); });
+          playBtn.setAttribute('aria-pressed', 'false');
+          playBtn.textContent = '▶ Play again';
+        }, 700);
+      }
+    }, 380);
+  }
+
+  playBtn.addEventListener('click', play);
+  playBtn2.addEventListener('click', play);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.target && e.target.classList && e.target.classList.contains('card')) {
+      var idx = cards.indexOf(e.target);
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault(); cards[(idx + 1) % cards.length].focus();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault(); cards[(idx - 1 + cards.length) % cards.length].focus();
+      }
+    }
+    if (e.key === 'p' || e.key === 'P') { play(); }
+  });
+
+  show(0);
+  var qs = new URLSearchParams(location.search);
+  var letter = (qs.get('l') || '').toUpperCase();
+  if (letter.length === 1) {
+    var idx = ENTRIES.findIndex(function (e) { return e[0] === letter; });
+    if (idx >= 0) { select(idx, true); }
+  }
+  if (!reduce.matches && qs.get('play') === '1') {
+    setTimeout(play, 350);
+  }
+}());
+</script>
+</body>
+</html>
